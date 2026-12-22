@@ -1,0 +1,8 @@
+{
+  "name": "frutimusicapi",
+  "main": "worker.js",
+  "compatibility_date": "2025-09-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./public" },
+  "keep_vars": true
+}
