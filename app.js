@@ -1,31 +1,34 @@
 const express = require('express');
-const fs = require('fs');
-const path = require('path');
 const config = require('./config');
 const Request = require('./util/request');
 const DataHandle = require('./util/dataHandle');
 
-process.chdir(__dirname);
-
 // Cache of songs already matched across platforms (used by /song/find)
-try {
-  global.findMap = require('./data/findMap.json');
-} catch {
-  fs.mkdirSync('data', { recursive: true });
-  global.findMap = {};
-}
+global.findMap = require('./data/findMap.json');
 
 const app = express();
 app.use(express.json(), express.urlencoded({ extended: false }));
-app.use(express.static(path.join(__dirname, 'public')));
 
-// Each file in routes/ becomes /<filename>/<path>
-for (const file of fs.readdirSync(path.join(__dirname, 'routes'))) {
-  const name = path.basename(file, '.js');
-  for (const [route, handler] of Object.entries(require(`./routes/${file}`))) {
+// Each entry becomes /<name>/<path>
+const routes = {
+  album: require('./routes/album'),
+  comment: require('./routes/comment'),
+  lyric: require('./routes/lyric'),
+  mv: require('./routes/mv'),
+  playlist: require('./routes/playlist'),
+  radio: require('./routes/radio'),
+  search: require('./routes/search'),
+  singer: require('./routes/singer'),
+  song: require('./routes/song'),
+  top: require('./routes/top'),
+  url: require('./routes/url'),
+};
+for (const [name, handlers] of Object.entries(routes)) {
+  for (const [route, handler] of Object.entries(handlers)) {
     app.all(`/${name}${route}`, async (req, res, next) => {
       try {
-        req.query = { ...req.query, ...req.body };
+        // Express 5 makes req.query read-only, so redefine it
+        Object.defineProperty(req, 'query', { value: { ...req.query, ...req.body }, writable: true });
         const platform = String(req.query._p || 'qq').toLowerCase();
         if (!config.hostMap[platform]) {
           return res.status(400).json({ result: 400, errMsg: '_p must be qq, 163 or migu' });
@@ -46,5 +49,4 @@ app.use((err, req, res, next) => {
   if (!res.headersSent) res.status(500).json({ result: 500, errMsg: err.message });
 });
 
-const port = process.env.PORT || config.port;
-app.listen(port, () => console.log(`http://localhost:${port}`));
+module.exports = app;
