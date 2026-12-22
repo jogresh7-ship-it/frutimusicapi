@@ -2,67 +2,103 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mix Music</title>
+<title>Fruti Music</title>
 <style>
-:root{--bg:#e9eef6;--ink:#14213d;--row:#fff;--hot:#e0336b;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#101a30;--ink:#eef2fb;--row:#1a2747;--hot:#ff6b99;color-scheme:dark}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Trebuchet MS",system-ui,sans-serif}
-header{position:sticky;top:0;background:var(--bg);padding:16px}
-form,main,footer div{max-width:640px;margin:0 auto}
-form{display:flex;gap:8px;flex-wrap:wrap}
-input,select,button{font:inherit;color:inherit;background:var(--row);border:2px solid var(--ink);border-radius:8px;padding:10px}
-input{flex:1;min-width:160px}
-main{padding:0 16px 140px}
-.song{display:flex;gap:12px;align-items:center;width:100%;margin:0 0 6px;border-color:transparent;text-align:left;cursor:pointer}
-.song.on{border-color:var(--hot)}
-.song img,.song i{width:48px;height:48px;border-radius:50%;background:var(--ink);object-fit:cover;flex:none}
-.song small{display:block;opacity:.7}
-footer{position:fixed;bottom:0;left:0;right:0;background:var(--row);border-top:3px solid var(--hot);padding:10px 16px}
-audio{width:100%}
+:root{--bg:#1b1038;--card:#2b1b55;--ink:#f6f2ff;--hot:#ffb000;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 "Trebuchet MS",system-ui,sans-serif;padding-bottom:260px}
+header{position:sticky;top:0;background:var(--bg);padding:14px 20px;z-index:1}
+form{display:flex;gap:8px;max-width:700px;margin:auto}
+input,button{font:inherit;color:inherit;border:0;border-radius:10px;background:var(--card);padding:12px}
+input{flex:1;min-width:0}button{cursor:pointer}
+form button,#bar button{background:var(--hot);color:#1b1038;font-weight:bold}
+main{max-width:1100px;margin:auto;padding:0 20px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.song{text-align:left;padding:8px}
+.song img{width:100%;border-radius:8px;display:block;margin-bottom:8px}
+.song b,.song small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.song.on{outline:3px solid var(--hot)}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--card);padding:10px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+#bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+#video{width:356px;height:200px;border:0;border-radius:8px}
+[hidden]{display:none!important}
 </style>
-<header><form id="f">
-<input id="q" placeholder="Song or artist" aria-label="Search songs" required>
-<button>Search</button>
-</form></header>
-<main><p id="msg" role="status">Search for a song to start listening.</p><div id="list"></div></main>
-<footer><div><div id="now">Nothing playing</div><audio id="player" controls></audio></div></footer>
+<header><form id="f"><input id="q" placeholder="Search songs or artists" aria-label="Search songs or artists" required><button>Search</button></form></header>
+<main><h1 id="title" role="status">Loading top songs…</h1><div id="grid"></div></main>
+<footer>
+<iframe id="video" title="YouTube player" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+<audio id="player" controls></audio>
+<div id="bar"><button id="prev">Previous</button><span id="now">Pick a song</span><button id="next">Next</button></div>
+</footer>
 <script>
+// Paste a YouTube Data API v3 key here to play full songs. Without it you get 30-second previews.
+const YOUTUBE_KEY = '';
 const $ = id => document.getElementById(id);
-const API = 'https://api.audius.co/v1';
-$('f').onsubmit = async e => {
-  e.preventDefault();
-  $('msg').textContent = 'Searching…';
-  $('list').replaceChildren();
+let songs = [], at = -1, turn = 0, view = 0;
+const json = async url => { const r = await fetch(url); if (!r.ok) throw Error(r.status); return r.json(); };
+
+async function show(title, load) {
+  const n = ++view;
+  $('title').textContent = 'Loading…';
   try {
-    const r = await fetch(`${API}/tracks/search?app_name=frutimusic&query=${encodeURIComponent($('q').value)}`);
-    if (!r.ok) throw Error(r.status);
-    const list = (await r.json()).data.filter(s => s.is_streamable !== false && !s.is_stream_gated);
-    $('msg').textContent = list.length ? '' : 'No songs found. Try another name.';
-    for (const s of list) {
-      const b = document.createElement('button');
+    const list = await load();
+    if (n !== view) return;
+    songs = list; at = -1;
+    $('title').textContent = list.length ? title : 'No songs found. Try another search.';
+    $('grid').replaceChildren(...list.map((s, i) => {
+      const b = document.createElement('button'), img = new Image(), name = document.createElement('b'), by = document.createElement('small');
       b.className = 'song';
-      const pic = s.artwork && s.artwork['150x150'];
-      const art = document.createElement(pic ? 'img' : 'i');
-      if (pic) { art.src = pic; art.alt = ''; }
-      const text = document.createElement('span');
-      text.textContent = s.title;
-      const by = document.createElement('small');
-      by.textContent = s.user?.name || '';
-      text.append(by);
-      b.append(art, text);
-      b.onclick = () => play(s, b);
-      $('list').append(b);
-    }
-  } catch (err) {
-    $('msg').textContent = `Search failed (${err.message}). Try again in a moment.`;
+      img.src = s.art; img.alt = '';
+      name.textContent = s.name; by.textContent = s.artist;
+      b.append(img, name, by);
+      b.onclick = () => play(i);
+      return b;
+    }));
+  } catch (e) {
+    if (n === view) $('title').textContent = `Couldn't load songs (${e.message}). Try again.`;
   }
-};
-function play(s, button) {
-  document.querySelector('.on')?.classList.remove('on');
-  button.classList.add('on');
-  $('now').textContent = s.title;
-  $('player').src = `${API}/tracks/${s.id}/stream?app_name=frutimusic`;
-  $('player').play().catch(() => $('now').textContent = "Couldn't start. Press play, or try another song.");
 }
+const big = url => url.replace(/\/\d+x\d+bb/, '/400x400bb');
+const top = async () => (await json('https://itunes.apple.com/us/rss/topsongs/limit=30/json')).feed.entry.map(e => ({
+  name: e['im:name'].label,
+  artist: e['im:artist'].label,
+  art: big(e['im:image'].at(-1).label),
+  preview: [].concat(e.link).find(l => l.attributes['im:assetType'] === 'preview')?.attributes.href
+}));
+const search = async q => (await json(`https://itunes.apple.com/search?media=music&entity=song&limit=30&term=${encodeURIComponent(q)}`)).results.map(r => ({
+  name: r.trackName, artist: r.artistName, art: big(r.artworkUrl100), preview: r.previewUrl
+}));
+
+async function play(i) {
+  if (!songs[i]) return;
+  const s = songs[i], n = ++turn, video = $('video'), audio = $('player');
+  at = i;
+  [...$('grid').children].forEach((c, j) => c.classList.toggle('on', j === i));
+  $('now').textContent = `${s.name} by ${s.artist}`;
+  audio.pause();
+  video.hidden = true; video.src = '';
+  audio.hidden = false;
+  if (YOUTUBE_KEY) {
+    try {
+      s.yt ??= (await json(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&videoCategoryId=10&maxResults=1&q=${encodeURIComponent(s.artist + ' ' + s.name + ' official audio')}&key=${YOUTUBE_KEY}`)).items[0]?.id.videoId;
+      if (n !== turn) return;
+      if (s.yt) {
+        audio.hidden = true; video.hidden = false;
+        video.src = `https://www.youtube.com/embed/${s.yt}?autoplay=1`;
+        return;
+      }
+    } catch {
+      if (n !== turn) return;
+      $('now').textContent += ' (preview only: YouTube key or daily limit problem)';
+    }
+  }
+  if (!s.preview) { $('now').textContent = `No preview for ${s.name}.`; return; }
+  audio.src = s.preview;
+  audio.play().catch(() => {});
+}
+$('player').onended = () => play(at + 1);
+$('prev').onclick = () => play(at - 1);
+$('next').onclick = () => play(at + 1);
+$('f').onsubmit = e => { e.preventDefault(); const q = $('q').value; show(`Results for “${q}”`, () => search(q)); };
+show('Top songs right now', top);
 </script>
 </html>
