@@ -39,7 +39,9 @@ class Request {
         obj.url = url;
       }
 
-      obj.headers = this.req.headers;
+      // Only pass along what the source APIs need
+      const { cookie, "user-agent": ua } = this.req.headers;
+      obj.headers = { ...(cookie && { cookie }), ...(ua && { "user-agent": ua }) };
 
       console.log('\nrequest url: ', obj.url);
 
