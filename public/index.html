@@ -66,161 +66,453 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -->
+<!--
+Layout adapted from spotify-react-web-client
+MIT License
+
+Copyright (c) 2018 Franco Martín Borrelli
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fruti Music</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InJpbSIgeDE9IjAiIHkxPSIyIiB4Mj0iMCIgeTI9IjEyNiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE4YzA1NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBjOGEzYSIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZhY2UiIHgxPSIwIiB5MT0iOCIgeDI9IjAiIHkyPSIxMjAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM1Y2YwOTUiLz48c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiMxZWQ3NjAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNWI2NTAiLz48L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJlZGdlIiB4MT0iMCIgeTE9IjgiIHgyPSIwIiB5Mj0iMTIwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZDlmZmU4Ii8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiM3YmYwYWEiIHN0b3Atb3BhY2l0eT0iMC4zNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBhNmUyZSIgc3RvcC1vcGFjaXR5PSIwLjkiLz48L2xpbmVhckdyYWRpZW50PgogICAgCiAgPC9kZWZzPgogIDxjaXJjbGUgY3g9IjY0IiBjeT0iNjQiIHI9IjYyIiBmaWxsPSJ1cmwoI3JpbSkiLz4KICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjY0IiByPSI1NC40IiBmaWxsPSJ1cmwoI2ZhY2UpIi8+CiAgPGNpcmNsZSBjeD0iNjQiIGN5PSI2NCIgcj0iNTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNlZGdlKSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDEuNikiPgogIDxwYXRoIGQ9Ik00NC4yIDQzLjUgQTUgNSAwIDAgMSA1MS42MyAzOS4xMyBMODguNTMgNTkuNjMgQTUgNSAwIDAgMSA4OC41MyA2OC4zNyBMNTEuNjMgODguODcgQTUgNSAwIDAgMSA0NC4yIDg0LjUgWiIgZmlsbD0iIzAwMCIgZmlsbC1vcGFjaXR5PSIwLjE1NSIvPgogIDxwYXRoIGQ9Ik00NC4yIDQzLjUgQTUgNSAwIDAgMSA1MS42MyAzOS4xMyBMODguNTMgNTkuNjMgQTUgNSAwIDAgMSA4OC41MyA2OC4zNyBMNTEuNjMgODguODcgQTUgNSAwIDAgMSA0NC4yIDg0LjUgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utb3BhY2l0eT0iMC4wMDYiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTQ0LjIgNDMuNSBBNSA1IDAgMCAxIDUxLjYzIDM5LjEzIEw4OC41MyA1OS42MyBBNSA1IDAgMCAxIDg4LjUzIDY4LjM3IEw1MS42MyA4OC44NyBBNSA1IDAgMCAxIDQ0LjIgODQuNSBaIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1vcGFjaXR5PSIwLjAzNCIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNDQuMiA0My41IEE1IDUgMCAwIDEgNTEuNjMgMzkuMTMgTDg4LjUzIDU5LjYzIEE1IDUgMCAwIDEgODguNTMgNjguMzcgTDUxLjYzIDg4Ljg3IEE1IDUgMCAwIDEgNDQuMiA4NC41IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLW9wYWNpdHk9IjAuMDU0IiBzdHJva2Utd2lkdGg9IjQuMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik00NC4yIDQzLjUgQTUgNSAwIDAgMSA1MS42MyAzOS4xMyBMODguNTMgNTkuNjMgQTUgNSAwIDAgMSA4OC41MyA2OC4zNyBMNTEuNjMgODguODcgQTUgNSAwIDAgMSA0NC4yIDg0LjUgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utb3BhY2l0eT0iMC4wMTUiIHN0cm9rZS13aWR0aD0iNi4wIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KPHBhdGggZD0iTTQ0LjIgNDMuNSBBNSA1IDAgMCAxIDUxLjYzIDM5LjEzIEw4OC41MyA1OS42MyBBNSA1IDAgMCAxIDg4LjUzIDY4LjM3IEw1MS42MyA4OC44NyBBNSA1IDAgMCAxIDQ0LjIgODQuNSBaIiBmaWxsPSIjMGIwZTBjIi8+Cjwvc3ZnPgo=">
 <style>
-:root{--card:#181818;--hover:#282828;--ink:#fff;--dim:#b3b3b3;--green:#1ed760;color-scheme:dark}
+:root{--hover:#2a2a2a;--ink:#fff;--dim:#b3b3b3;--green:#1ed760;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;height:100vh;height:100dvh;background:#000;color:var(--ink);font:14px/1.35 "Figtree",system-ui,sans-serif;display:grid;grid:"nav main" 1fr "bar bar" auto/230px 1fr;gap:8px;padding:8px}
-input,button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-nav{grid-area:nav;background:#121212;border-radius:8px;padding:16px 10px;display:flex;flex-direction:column;gap:6px}
-nav img{margin:0 0 14px 10px}
-nav button{display:flex;gap:14px;padding:10px;font-weight:700;color:var(--dim);border-radius:6px;text-align:left}
+body{margin:0;height:100vh;height:100dvh;background:#000;color:var(--ink);font:14px/1.35 "Figtree",system-ui,sans-serif;display:grid;grid:"nav main" minmax(0,1fr) "bar bar" auto/240px minmax(0,1fr);gap:8px;padding:8px}
+input,button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+h1,h2{margin:0;letter-spacing:-.02em}h2{font-size:20px;margin:8px 0 12px}
+b,small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}small{color:var(--dim)}
+.ic{width:20px;height:20px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#i-search circle,#i-search path,#i-house path,#i-volume-1 path:not(:first-child),#i-list-music path,#i-plus path,#i-shuffle path,#i-repeat path{fill:none}
+nav{grid-area:nav;background:#121212;border-radius:8px;padding:16px 8px;display:flex;flex-direction:column;gap:4px;min-height:0}
+nav img{margin:0 0 12px 12px}
+nav button,#lists button{display:flex;align-items:center;gap:14px;padding:10px 12px;font-weight:700;color:var(--dim);border-radius:6px;text-align:left}
 nav button:hover,nav button.sel{color:var(--ink);background:var(--hover)}
-#content{grid-area:main;background:linear-gradient(#1f3d2b,#121212 260px);border-radius:8px;overflow:auto;padding:0 20px 20px}
-header{padding:14px 0}
-form{display:flex;align-items:center;max-width:420px;background:#242424;border-radius:40px;padding:0 6px 0 18px}
-input#q{flex:1;min-width:0;padding:12px 0;cursor:text}
-form button{padding:8px}
-h1{font-size:26px;margin:8px 0 16px}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.song{text-align:left;padding:12px;border-radius:8px;background:var(--card);min-width:0}
-.song:hover{background:var(--hover)}
-.song img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;margin-bottom:10px;background:#333}
-.song b,.song small,#now{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.song small{color:var(--dim)}
-.song.on b{color:var(--green)}
+#lists{overflow:auto;border-top:1px solid #ffffff1a;padding-top:8px;min-height:0}
+#content{--tint:#1f5c3d;grid-area:main;background:linear-gradient(var(--tint),#121212 340px) #121212;border-radius:8px;overflow:auto;padding:0 24px 24px}
+header{padding:16px 0}
+form#f{display:flex;gap:10px;align-items:center;max-width:420px;background:#fff;color:#121212;border-radius:6px;padding:0 14px}
+#q{flex:1;min-width:0;padding:12px 0;font-size:16px;color:#121212;cursor:text;outline:0}
+#chips{display:flex;gap:8px;margin-top:12px}
+#chips button{padding:6px 16px;border-radius:20px;background:#ffffff1f;font-weight:600}
+#chips button.sel{background:var(--green);color:#000}
+#hero{padding:8px 0}#hero h1{font-size:30px;overflow-wrap:anywhere}
+#hero.big h1{font-size:clamp(32px,6vw,72px);font-weight:900;line-height:1.05}
+#face{width:180px;height:180px;object-fit:cover;box-shadow:0 8px 40px #0009;margin:0 0 16px;display:block}
+.round{border-radius:50%}
+#meta{color:var(--dim);margin:8px 0 0}
+#acts{display:flex;gap:20px;align-items:center;margin-top:12px}
+#playall{width:56px;height:56px;border-radius:50%;background:var(--green);color:#000;display:grid;place-items:center}
+.dots{font-size:22px;color:var(--dim);width:36px;height:36px;flex:none}
+#quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0}
+#quick button{display:flex;gap:10px;align-items:center;background:#ffffff1a;border-radius:6px;overflow:hidden;font-weight:700;text-align:left;padding-right:8px;min-width:0}
+#quick button:hover{background:#ffffff33}
+.tile{width:52px;height:52px;display:grid;place-items:center;background:linear-gradient(135deg,#4101f5,#b7d9cf);flex:none}
+#grid{display:grid;gap:2px}
+#grid.cards{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.row{display:flex;align-items:center;border-radius:8px;min-width:0;position:relative}
+.row:hover{background:var(--hover)}
+.song{flex:1;min-width:0;display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px;align-content:center;padding:6px;text-align:left}
+.song .art{grid-row:span 2;width:52px;height:52px;object-fit:cover;border-radius:4px}
+.song img.round{border-radius:50%}
+.row.on .song b{color:var(--green)}
+.cards .row{background:#181818;align-items:stretch}.cards .row:hover{background:var(--hover)}
+.cards .song{display:block;padding:12px}
+.cards .song .art{width:100%;height:auto;aspect-ratio:1;display:grid;margin-bottom:10px;box-shadow:0 8px 24px #0008}
+.cards .dots{position:absolute;right:8px;top:8px;background:#000a;border-radius:50%;color:#fff}
+.genres{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px!important}
+.genres button{height:96px;border-radius:8px;text-align:left;padding:12px;font-size:18px;font-weight:800;align-self:start}
 footer{grid-area:bar;display:grid;grid-template-columns:1fr 2fr 1fr;gap:16px;align-items:center;padding:4px 8px}
-.side{display:flex;gap:12px;align-items:center;min-width:0}
-.side.end{justify-content:flex-end}
+.side{display:flex;gap:14px;align-items:center;min-width:0}.side.end{justify-content:flex-end}
 #cover{width:56px;height:56px;border-radius:4px;object-fit:cover}
+#info{min-width:0}#by{display:block;color:var(--dim);font-size:12px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #mid{min-width:0}
-#bar{display:flex;gap:16px;justify-content:center;align-items:center}
-#bar button{width:34px;height:34px;border-radius:50%;padding:0;color:var(--dim)}
-#bar #toggle{background:var(--ink);color:#000}
-#like.sel{color:var(--green)}
+#bar{display:flex;gap:18px;justify-content:center;align-items:center}
+#bar button{width:34px;height:34px;display:grid;place-items:center;color:var(--dim)}
+#bar #toggle{background:var(--ink);color:#000;border-radius:50%}
+#bar button.sel,#like.sel{color:var(--green)}
 #like:not(.sel) .ic{fill:none}
-#lists{overflow:auto;display:flex;flex-direction:column;min-height:0}
-#add{max-width:130px;background:#242424;color:#fff;border:0;border-radius:20px;padding:6px 10px}
-#i-list-music path,#i-plus path{fill:none}
+#repeat.one::after{content:"1";position:absolute;font-size:9px;font-weight:900}
 #vol{width:100px;accent-color:var(--green)}
-.ic{width:20px;height:20px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
-#i-search circle,#i-search path,#i-house path,#i-volume-1 path:not(:first-child){fill:none}
+#down,#nphead{display:none}
+dialog{width:320px;max-width:none;max-height:75dvh;margin:auto 16px 100px auto;padding:16px;border:0;border-radius:14px;background:#282828;color:var(--ink);box-shadow:0 16px 48px #000c}
+dialog::backdrop{background:#0009}
+.head{display:flex;gap:12px;align-items:center;padding-bottom:12px;border-bottom:1px solid #ffffff1a}
+.head div{flex:1;min-width:0}.head img{width:48px;height:48px;border-radius:4px;object-fit:cover}
+.opts{padding:8px 0}
+.opts button{display:flex;align-items:center;gap:14px;width:100%;padding:12px 8px;border-radius:8px;text-align:left;font-weight:600}
+.opts button:hover{background:#ffffff14}.opts span{flex:1}.opts em{color:var(--green);font-style:normal}
+#mform{display:flex;gap:8px}
+#mnew{flex:1;min-width:0;background:#3a3a3a;border-radius:8px;padding:10px 12px;font-size:16px;cursor:text}
+#mform button{background:var(--green);color:#000;font-weight:700;border-radius:20px;padding:0 16px}
+@media(max-width:700px){
+body{grid:"main" minmax(0,1fr) "bar" auto "nav" auto/minmax(0,1fr);gap:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#content{border-radius:0;padding:0 16px 16px}
+header{display:none}.searching header{display:block}
+#face{margin-inline:auto}
+#quick{grid-template-columns:1fr 1fr}
+#grid.cards{grid-template-columns:1fr 1fr}
+nav{flex-direction:row;justify-content:space-around;border-radius:0;background:#000;padding:4px}
+nav img,#liked,#new,#lists{display:none}
+nav button{flex-direction:column;gap:2px;font-size:11px}nav button:hover,nav button.sel{background:none}
+footer{margin:0 8px;padding:8px 10px 4px;background:#3a2a55;border-radius:10px;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"info add ctl" "line line line";gap:4px 12px}
+#mid{display:contents}#bar{grid-area:ctl}#bar button:not(#toggle){display:none}#queue{display:none}.side{grid-area:info}.side.end{grid-area:add}#line{grid-area:line}
+#cover{width:44px;height:44px}#vol,.side.end>svg,#add span{display:none}
+dialog{width:100%;margin:auto 0 0;border-radius:18px 18px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+footer.full{position:fixed;inset:0;z-index:5;margin:0;border-radius:0;padding:max(16px,env(safe-area-inset-top)) 24px max(32px,env(safe-area-inset-bottom));background:linear-gradient(#4b3575,#121212);display:flex;flex-direction:column;justify-content:center;gap:20px;align-items:stretch}
+.full #nphead{display:block;text-align:center;font-weight:700;position:absolute;top:24px;left:0;right:0}
+.full #down{display:block;position:absolute;top:18px;left:20px;font-size:22px;z-index:1}
+.full .side{flex-wrap:wrap}.full #info{flex:1}
+.full #cover{width:100%;height:auto;aspect-ratio:1;max-height:45dvh;border-radius:10px;margin-bottom:20px}
+.full #now{font-size:22px}.full #by{font-size:16px}
+.full #queue{display:block}.full #bar{justify-content:space-between}.full #bar button:not(#toggle){display:grid}.full #bar button{width:48px;height:48px}.full #bar #toggle{width:64px;height:64px}
+.full .side.end{justify-content:center}.full #add span{display:inline}
+}
+#add{display:flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap;color:var(--dim)}
 #line{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
 #seek{position:relative;flex:1;height:24px}
 #seek svg{width:100%;height:100%;overflow:visible;fill:none;stroke-width:4;stroke-linecap:round}
 #seek input{position:absolute;inset:0;width:100%;margin:0;opacity:0}
 #seek:focus-within{outline:2px solid var(--ink);border-radius:8px}
-@media(max-width:700px){nav{flex-wrap:wrap}#lists{flex-direction:row;width:100%}body{grid:"main" 1fr "bar" auto "nav" auto/100%}nav{flex-direction:row;justify-content:center;padding:4px}nav img,#vol,.side.end>svg{display:none}.side.end{justify-content:center}footer{grid-template-columns:1fr}}
+header{grid-area:top;display:flex;justify-content:center;align-items:center;gap:8px;position:relative;padding:0}
+header>img{position:absolute;left:12px;width:36px;height:36px;margin:0}
+#tophome{width:48px;height:48px;border-radius:50%;background:#1f1f1f;display:grid;place-items:center}
+form#f{width:min(440px,60vw);height:48px;background:#1f1f1f;color:var(--ink);border-radius:30px;padding:0 18px;flex-direction:row-reverse}
+form#f:focus-within{outline:2px solid #fff}
+#q{color:var(--ink)}
+body{grid:"top top" auto "nav main" minmax(0,1fr) "bar bar" auto/300px minmax(0,1fr)}
+body.queueing{grid:"top top top" auto "nav main side" minmax(0,1fr) "bar bar bar" auto/280px minmax(0,1fr) 300px}
+#side{grid-area:side;background:#121212;border-radius:8px;overflow:auto;padding:12px}
+#sidehead,#libhead{display:flex;justify-content:space-between;align-items:center;font-size:16px;padding:4px 8px 12px}
+#side h3{font-size:14px;margin:16px 6px 4px}
+nav>button{display:none!important}
+#libhead button{padding:6px;color:var(--dim)}
+#lists{border:0;padding:0;flex:1}
+#lists .row{flex:none}#lists .dots{display:none}#lists .row:hover .dots{display:block}
+#lists .song,#qlist .song{padding:6px;color:var(--ink)}
+#lists .song .art{width:48px;height:48px;display:grid}
+#content{padding-top:16px}
+#chips{margin:0 0 16px}
+#hero.big{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:24px;align-content:end;grid-template-rows:auto auto auto auto}
+#hero.big #face{grid-row:1/4;grid-column:1;width:200px;height:200px;margin:0;border-radius:6px}
+#hero.big #face.round{border-radius:50%}
+#type{grid-row:1;grid-column:2;align-self:end;font-weight:600}
+#hero.big h1{grid-row:2;grid-column:2}
+#hero.big #meta{grid-row:3;grid-column:2}
+#acts{grid-column:1/-1;margin-top:24px}
+.th,.table .row{display:grid;grid-template-columns:36px minmax(0,1fr) 56px 36px;align-items:center}
+.th{color:var(--dim);border-bottom:1px solid #ffffff1a;padding:8px 0;margin-bottom:8px}
+.th span:first-child{text-align:center}.th span:last-child{grid-column:3}
+.table{counter-reset:n}
+.table .row::before{counter-increment:n;content:counter(n);text-align:center;color:var(--dim)}
+.table .song{grid-template-columns:40px minmax(0,1fr)}.table .song .art{width:40px;height:40px}
+.table .dots{grid-column:4}
+.secs{grid-column:3;color:var(--dim);font-variant-numeric:tabular-nums;padding:0 8px}
+.cards .secs{display:none}
+.cards .song{position:relative}
+.cards .song:not(:has(.round))::after{content:"▶";position:absolute;right:20px;bottom:60px;width:44px;height:44px;border-radius:50%;background:var(--green);color:#000;display:grid;place-items:center;font-size:16px;opacity:0;transform:translateY(8px);transition:.2s;box-shadow:0 8px 16px #0008}
+.cards .row:hover .song::after{opacity:1;transform:none}
+#sheet{width:240px;padding:6px;border-radius:6px}
+#sheet::backdrop{background:none}
+#sheet .opts{padding:4px 0 0}#sheet .opts button{padding:10px;font-weight:500}
+#queue.sel{color:var(--green)}
+@media(max-width:700px){
+body,body.queueing{grid:"top" auto "main" minmax(0,1fr) "bar" auto "nav" auto/minmax(0,1fr)}
+header{display:none}.searching header{display:flex;padding:10px 16px}
+header>img,#tophome{display:none}
+form#f{width:100%}
+nav>button:not(#liked,#new){display:flex!important}
+#libhead,#lists,#side{display:none}
+#hero.big{display:block}#hero.big #face{width:180px;height:180px;margin:0 auto 16px}
+#type{display:none}
+.th{display:none}.table .row{grid-template-columns:minmax(0,1fr) 36px}.table .row::before,.table .secs{display:none}.table .dots{grid-column:2}
+#sheet{width:100%;padding:16px;border-radius:18px 18px 0 0}
+#sheet::backdrop{background:#0009}
+}
+@media(min-width:701px){#lists .song{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 12px}}
 </style>
-<svg hidden><symbol id="i-list-music" viewBox="0 0 24 24"><path d="M16 5H3" /> <path d="M11 12H3" /> <path d="M11 19H3" /> <path d="M21 16V5" /> <circle cx="18" cy="16" r="3" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-heart-filled" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></symbol><symbol id="i-volume-1" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /></symbol><symbol id="i-play-filled" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-pause-filled" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></symbol><symbol id="i-skip-back-filled" viewBox="0 0 24 24"><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z" /> <path d="M3 20V4" /></symbol><symbol id="i-skip-forward-filled" viewBox="0 0 24 24"><path d="M21 4v16" /> <path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol></svg>
-<nav><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InJpbSIgeDE9IjAiIHkxPSIyIiB4Mj0iMCIgeTI9IjEyNiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE4YzA1NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBjOGEzYSIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZhY2UiIHgxPSIwIiB5MT0iOCIgeDI9IjAiIHkyPSIxMjAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM1Y2YwOTUiLz48c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiMxZWQ3NjAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNWI2NTAiLz48L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJlZGdlIiB4MT0iMCIgeTE9IjgiIHgyPSIwIiB5Mj0iMTIwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZDlmZmU4Ii8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiM3YmYwYWEiIHN0b3Atb3BhY2l0eT0iMC4zNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBhNmUyZSIgc3RvcC1vcGFjaXR5PSIwLjkiLz48L2xpbmVhckdyYWRpZW50PgogICAgCiAgPC9kZWZzPgogIDxjaXJjbGUgY3g9IjY0IiBjeT0iNjQiIHI9IjYyIiBmaWxsPSJ1cmwoI3JpbSkiLz4KICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjY0IiByPSI1NC40IiBmaWxsPSJ1cmwoI2ZhY2UpIi8+CiAgPGNpcmNsZSBjeD0iNjQiIGN5PSI2NCIgcj0iNTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNlZGdlKSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDEuNikiPgogIDxwYXRoIGQ9Ik00NC4yIDQzLjUgQTUgNSAwIDAgMSA1MS42MyAzOS4xMyBMODguNTMgNTkuNjMgQTUgNSAwIDAgMSA4OC41MyA2OC4zNyBMNTEuNjMgODguODcgQTUgNSAwIDAgMSA0NC4yIDg0LjUgWiIgZmlsbD0iIzAwMCIgZmlsbC1vcGFjaXR5PSIwLjE1NSIvPgogIDxwYXRoIGQ9Ik00NC4yIDQzLjUgQTUgNSAwIDAgMSA1MS42MyAzOS4xMyBMODguNTMgNTkuNjMgQTUgNSAwIDAgMSA4OC41MyA2OC4zNyBMNTEuNjMgODguODcgQTUgNSAwIDAgMSA0NC4yIDg0LjUgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utb3BhY2l0eT0iMC4wMDYiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTQ0LjIgNDMuNSBBNSA1IDAgMCAxIDUxLjYzIDM5LjEzIEw4OC41MyA1OS42MyBBNSA1IDAgMCAxIDg4LjUzIDY4LjM3IEw1MS42MyA4OC44NyBBNSA1IDAgMCAxIDQ0LjIgODQuNSBaIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1vcGFjaXR5PSIwLjAzNCIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNDQuMiA0My41IEE1IDUgMCAwIDEgNTEuNjMgMzkuMTMgTDg4LjUzIDU5LjYzIEE1IDUgMCAwIDEgODguNTMgNjguMzcgTDUxLjYzIDg4Ljg3IEE1IDUgMCAwIDEgNDQuMiA4NC41IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLW9wYWNpdHk9IjAuMDU0IiBzdHJva2Utd2lkdGg9IjQuMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik00NC4yIDQzLjUgQTUgNSAwIDAgMSA1MS42MyAzOS4xMyBMODguNTMgNTkuNjMgQTUgNSAwIDAgMSA4OC41MyA2OC4zNyBMNTEuNjMgODguODcgQTUgNSAwIDAgMSA0NC4yIDg0LjUgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utb3BhY2l0eT0iMC4wMTUiIHN0cm9rZS13aWR0aD0iNi4wIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KPHBhdGggZD0iTTQ0LjIgNDMuNSBBNSA1IDAgMCAxIDUxLjYzIDM5LjEzIEw4OC41MyA1OS42MyBBNSA1IDAgMCAxIDg4LjUzIDY4LjM3IEw1MS42MyA4OC44NyBBNSA1IDAgMCAxIDQ0LjIgODQuNSBaIiBmaWxsPSIjMGIwZTBjIi8+Cjwvc3ZnPgo=" alt="Fruti Music" width="44" height="44"><button id="home" class="sel"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg> Home</button><button id="find"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg> Search</button><button id="liked"><svg class="ic" aria-hidden="true"><use href="#i-heart-filled"/></svg> Liked songs</button><button id="new"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> New playlist</button><div id="lists"></div></nav>
+<svg hidden><symbol id="i-list-music" viewBox="0 0 24 24"><path d="M16 5H3" /> <path d="M11 12H3" /> <path d="M11 19H3" /> <path d="M21 16V5" /> <circle cx="18" cy="16" r="3" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-heart-filled" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></symbol><symbol id="i-volume-1" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /></symbol><symbol id="i-play-filled" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-pause-filled" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></symbol><symbol id="i-skip-back-filled" viewBox="0 0 24 24"><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z" /> <path d="M3 20V4" /></symbol><symbol id="i-skip-forward-filled" viewBox="0 0 24 24"><path d="M21 4v16" /> <path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4M18 2l4 4-4 4M2 18h2c5 0 7-12 14-12h4M2 6h2c2 0 3 1 4 3M22 18h-4c-2 0-4-2-5-3"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/></symbol></svg>
+<header><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InJpbSIgeDE9IjAiIHkxPSIyIiB4Mj0iMCIgeTI9IjEyNiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE4YzA1NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBjOGEzYSIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZhY2UiIHgxPSIwIiB5MT0iOCIgeDI9IjAiIHkyPSIxMjAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM1Y2YwOTUiLz48c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiMxZWQ3NjAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNWI2NTAiLz48L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJlZGdlIiB4MT0iMCIgeTE9IjgiIHgyPSIwIiB5Mj0iMTIwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZDlmZmU4Ii8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiM3YmYwYWEiIHN0b3Atb3BhY2l0eT0iMC4zNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBhNmUyZSIgc3RvcC1vcGFjaXR5PSIwLjkiLz48L2xpbmVhckdyYWRpZW50PgogICAgCiAgPC9kZWZzPgogIDxjaXJjbGUgY3g9IjY0IiBjeT0iNjQiIHI9IjYyIiBmaWxsPSJ1cmwoI3JpbSkiLz4KICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjY0IiByPSI1NC40IiBmaWxsPSJ1cmwoI2ZhY2UpIi8+CiAgPGNpcmNsZSBjeD0iNjQiIGN5PSI2NCIgcj0iNTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNlZGdlKSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDEuNikiPgogIDxwYXRoIGQ9Ik00NC4yIDQzLjUgQTUgNSAwIDAgMSA1MS42MyAzOS4xMyBMODguNTMgNTkuNjMgQTUgNSAwIDAgMSA4OC41MyA2OC4zNyBMNTEuNjMgODguODcgQTUgNSAwIDAgMSA0NC4yIDg0LjUgWiIgZmlsbD0iIzAwMCIgZmlsbC1vcGFjaXR5PSIwLjE1NSIvPgogIDxwYXRoIGQ9Ik00NC4yIDQzLjUgQTUgNSAwIDAgMSA1MS42MyAzOS4xMyBMODguNTMgNTkuNjMgQTUgNSAwIDAgMSA4OC41MyA2OC4zNyBMNTEuNjMgODguODcgQTUgNSAwIDAgMSA0NC4yIDg0LjUgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utb3BhY2l0eT0iMC4wMDYiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTQ0LjIgNDMuNSBBNSA1IDAgMCAxIDUxLjYzIDM5LjEzIEw4OC41MyA1OS42MyBBNSA1IDAgMCAxIDg4LjUzIDY4LjM3IEw1MS42MyA4OC44NyBBNSA1IDAgMCAxIDQ0LjIgODQuNSBaIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1vcGFjaXR5PSIwLjAzNCIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNDQuMiA0My41IEE1IDUgMCAwIDEgNTEuNjMgMzkuMTMgTDg4LjUzIDU5LjYzIEE1IDUgMCAwIDEgODguNTMgNjguMzcgTDUxLjYzIDg4Ljg3IEE1IDUgMCAwIDEgNDQuMiA4NC41IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLW9wYWNpdHk9IjAuMDU0IiBzdHJva2Utd2lkdGg9IjQuMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik00NC4yIDQzLjUgQTUgNSAwIDAgMSA1MS42MyAzOS4xMyBMODguNTMgNTkuNjMgQTUgNSAwIDAgMSA4OC41MyA2OC4zNyBMNTEuNjMgODguODcgQTUgNSAwIDAgMSA0NC4yIDg0LjUgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utb3BhY2l0eT0iMC4wMTUiIHN0cm9rZS13aWR0aD0iNi4wIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KPHBhdGggZD0iTTQ0LjIgNDMuNSBBNSA1IDAgMCAxIDUxLjYzIDM5LjEzIEw4OC41MyA1OS42MyBBNSA1IDAgMCAxIDg4LjUzIDY4LjM3IEw1MS42MyA4OC44NyBBNSA1IDAgMCAxIDQ0LjIgODQuNSBaIiBmaWxsPSIjMGIwZTBjIi8+Cjwvc3ZnPgo=" alt="Fruti Music" width="44" height="44"><button id="tophome" aria-label="Home"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg></button><form id="f"><input id="q" placeholder="What do you want to play?" aria-label="What do you want to play?" required><button aria-label="Search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button></form></header>
+<nav><div id="libhead"><b>Your Library</b><button id="plus" aria-label="New playlist"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div><button id="home" class="sel"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg> Home</button><button id="find"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg> Search</button><button id="library"><svg class="ic" aria-hidden="true"><use href="#i-list-music"/></svg> Your Library</button><button id="liked"><svg class="ic" aria-hidden="true"><use href="#i-heart-filled"/></svg> Liked songs</button><button id="new"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> New playlist</button><div id="lists"></div></nav>
 <div id="content">
-<header><form id="f"><input id="q" placeholder="Search songs or artists" aria-label="Search songs or artists" required><button aria-label="Search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button></form></header>
-<main><h1 id="title" role="status">Loading top songs…</h1><div id="grid"></div></main>
+
+<main><div id="chips" hidden><button type="button" id="songsTab" class="sel" aria-pressed="true">Songs</button><button type="button" id="artistsTab" aria-pressed="false">Artists</button></div><div id="hero"><img id="face" alt="" hidden><h1 id="title" role="status">Loading…</h1><p id="meta" hidden></p><span id="type" hidden></span><div id="acts" hidden><button id="playall" aria-label="Play"><svg class="ic" aria-hidden="true"><use href="#i-play-filled"/></svg></button><button id="more" class="dots" aria-label="Playlist options">⋯</button></div></div><div id="quick" hidden></div><h2 id="sub" hidden>Trending songs</h2><div id="grid"></div></main>
 </div>
-<footer>
-<div class="side"><img id="cover" alt="" hidden><span id="now">Pick a song</span><button id="like" aria-label="Like this song" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-heart-filled"/></svg></button></div>
-<div id="mid"><div id="bar"><button id="prev" aria-label="Previous"><svg class="ic" aria-hidden="true"><use href="#i-skip-back-filled"/></svg></button><button id="toggle" aria-label="Play or pause"><svg class="ic" aria-hidden="true"><use href="#i-play-filled"/></svg></button><button id="next" aria-label="Next"><svg class="ic" aria-hidden="true"><use href="#i-skip-forward-filled"/></svg></button></div>
+<footer id="foot"><button id="down" aria-label="Close now playing">⌄</button><div id="nphead">Now playing</div>
+<div class="side"><img id="cover" alt="" hidden><div id="info"><b id="now">Pick a song</b><button id="by" hidden></button></div><button id="like" aria-label="Like this song" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-heart-filled"/></svg></button></div>
+<div id="mid"><div id="bar"><button id="shuffle" aria-label="Shuffle" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"/></svg></button><button id="prev" aria-label="Previous"><svg class="ic" aria-hidden="true"><use href="#i-skip-back-filled"/></svg></button><button id="toggle" aria-label="Play or pause"><svg class="ic" aria-hidden="true"><use href="#i-play-filled"/></svg></button><button id="next" aria-label="Next"><svg class="ic" aria-hidden="true"><use href="#i-skip-forward-filled"/></svg></button><button id="repeat" aria-label="Repeat off"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg></button></div>
 <audio id="player"></audio>
 <div id="line"><span id="time">0:00</span><div id="seek"><svg><path id="rest" stroke="#4d4d4d"/><path id="done" stroke="#1ed760"/><circle id="dot" r="8" fill="#fff" stroke="#1ed760"/></svg><input id="range" type="range" min="0" max="1000" value="0" aria-label="Song position"></div><span id="length">0:00</span></div>
 </div>
-<div class="side end"><select id="add" aria-label="Add song to playlist"></select><svg class="ic" aria-hidden="true"><use href="#i-volume-1"/></svg><input id="vol" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume"></div>
+<div class="side end"><button id="add" aria-label="Add song to playlist" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Add to playlist</span></button><button id="queue" aria-label="Queue" style="font-weight:600">Queue</button><svg class="ic" aria-hidden="true"><use href="#i-volume-1"/></svg><input id="vol" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume"></div>
 </footer>
+<aside id="side" hidden><div id="sidehead"><b>Queue</b><button id="sideclose" aria-label="Close queue">✕</button></div><div id="qlist"></div></aside>
+<dialog id="menu" aria-labelledby="mtitle"><div class="head"><div><b id="mtitle"></b><small id="msub"></small></div><button class="x" aria-label="Close">✕</button></div><div id="mlist" class="opts"></div><form id="mform"><input id="mnew" placeholder="Playlist name" aria-label="Playlist name" maxlength="60" required><button>Save</button></form></dialog>
+<dialog id="sheet" aria-label="Options"><div id="shead" class="head"></div><div id="sopts" class="opts"></div></dialog>
 <script>
 const $ = id => document.getElementById(id);
-let songs = [], at = -1, view = 0;
+let songs = [], shown = [], at = -1, view = 0, kind = 'songs', queued = 0, current, shuffle = false, repeat = 0;
+let viewing = null, target = null, mode = 'add';
 const json = async url => { const r = await fetch(url); if (!r.ok) throw Error(r.status); return r.json(); };
+const API = 'https://api.audius.co/v1';
+const get = async path => (await json(`${API}/${path}app_name=frutimusic`)).data;
+const tracks = async path => (await get(path))
+  .filter(t => t.is_streamable !== false && !t.is_stream_gated)
+  .map(t => ({ name: t.title, artist: t.user?.name || '', artistId: t.user?.id, art: t.artwork?.['150x150'] || '', id: t.id, secs: t.duration }));
+const person = u => ({ person: true, id: u.id, name: u.name || u.handle, art: u.profile_picture?.['480x480'] || u.profile_picture?.['150x150'] || '', meta: `${(u.follower_count || 0).toLocaleString('en')} followers` });
+const chart = () => tracks('tracks/trending?');
+const load = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } };
+let likes = load('likes'), lists = load('playlists');
+const save = () => { try { localStorage.setItem('likes', JSON.stringify(likes)); localStorage.setItem('playlists', JSON.stringify(lists)); } catch {} };
+const has = (arr, s) => !!s && arr.some(x => x.id === s.id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const icon = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const tile = n => { const t = el('span', 'tile art'); t.innerHTML = icon(n); return t; };
+const pic = s => { if (s.icon) return tile(s.icon); const i = el('img', s.person ? 'art round' : 'art'); i.alt = ''; i.loading = 'lazy'; if (s.art) i.src = s.art; return i; };
 
-async function show(title, load) {
+function row(s, pickIt, menu) {
+  const r = el('div', 'row'), b = el('button', 'song');
+  if (!s.person && !s.icon) r.dataset.id = s.id;
+  b.append(pic(s), el('b', '', s.name), el('small', '', s.sub || (s.person ? 'Artist' : s.artist)));
+  b.onclick = pickIt; r.append(b);
+  if (s.secs) r.append(el('span', 'secs', clock(s.secs)));
+  if (menu) { const d = el('button', 'dots', '⋯'); d.setAttribute('aria-label', `Options for ${s.name}`); d.onclick = menu; r.append(d); }
+  return r;
+}
+function mark() {
+  for (const r of $('grid').children) r.classList.toggle('on', !!current && r.dataset?.id === String(current.id));
+  $('like').classList.toggle('sel', has(likes, current));
+  $('like').setAttribute('aria-pressed', has(likes, current));
+}
+function tab(id) {
+  for (const k of ['home', 'find', 'library', 'liked']) $(k).classList.toggle('sel', k === id);
+  document.body.classList.toggle('searching', id === 'find');
+  $('chips').hidden = id !== 'find';
+}
+// Every screen starts here: reset the header, then fill the list
+async function show(title, get, o = {}) {
   const n = ++view;
-  $('title').textContent = 'Loading…';
+  shown = []; viewing = o;
+  $('grid').replaceChildren(); $('grid').className = o.cards ? 'cards' : '';
+  $('quick').hidden = $('sub').hidden = true;
+  $('hero').classList.toggle('big', !!o.big);
+  $('type').hidden = !o.type; $('type').textContent = o.type || '';
+  $('face').hidden = !o.art; $('face').className = o.round ? 'round' : ''; if (o.art) $('face').src = o.art;
+  $('meta').hidden = !o.meta; $('meta').textContent = o.meta || '';
+  $('acts').hidden = true;
+  $('content').style.setProperty('--tint', o.tint || '#1f5c3d');
+  $('content').scrollTop = 0;
+  $('title').textContent = o.big ? title : 'Loading…';
   try {
-    const list = await load();
+    const list = await get();
     if (n !== view) return;
-    songs = list; at = -1;
-    $('title').textContent = list.length ? title : 'Nothing here yet.';
-    $('grid').replaceChildren(...list.map((s, i) => {
-      const b = document.createElement('button'), img = new Image(), name = document.createElement('b'), by = document.createElement('small');
-      b.className = 'song';
-      if (s.art) img.src = s.art; img.alt = '';
-      name.textContent = s.name; by.textContent = s.artist;
-      b.append(img, name, by);
-      b.onclick = () => play(i);
-      return b;
+    shown = list.filter(s => !s.person);
+    $('title').textContent = list.length || o.big ? title : 'Nothing here yet';
+    $('grid').replaceChildren(...list.map(s => {
+      if (s.person) return row(s, () => openArtist(s));
+      const i = shown.indexOf(s);
+      return row(s, () => o.queue ? play(at + i, songs) : play(i, shown), () => songMenu(s));
     }));
+    $('acts').hidden = !o.big;
+    $('playall').hidden = !shown.length;
+    $('more').hidden = !o.list;
+    if (o.table && list.length) { const h = el('div', 'th'); h.append(el('span', '', '#'), el('span', '', 'Title'), el('span', '', 'Time')); $('grid').prepend(h); }
+    $('grid').classList.toggle('table', !!o.table);
+    mark();
   } catch (e) {
-    if (n === view) $('title').textContent = `Couldn't load songs (${e.message}). Try again.`;
+    if (n === view) $('title').textContent = `Couldn't load this (${e.message}). Try again.`;
   }
 }
-const API = 'https://api.audius.co/v1';
-const tracks = async path => (await json(`${API}/tracks/${path}app_name=frutimusic`)).data
-  .filter(t => t.is_streamable !== false && !t.is_stream_gated)
-  .map(t => ({ name: t.title, artist: t.user?.name || '', art: t.artwork?.['150x150'] || '', id: t.id }));
-const chart = () => tracks('trending?');
-const search = q => tracks(`search?query=${encodeURIComponent(q)}&`);
-
-let current, likes = [];
-try { likes = JSON.parse(localStorage.getItem('likes')) || []; } catch {}
-function paintLike() {
-  const on = likes.some(l => l.id === current?.id);
-  $('like').classList.toggle('sel', on);
-  $('like').setAttribute('aria-pressed', on);
+function home() {
+  tab('home');
+  const h = new Date().getHours();
+  show(h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening', chart, { cards: true });
+  const quick = [['Liked Songs', 'heart-filled', openLiked], ...lists.slice(0, 5).map(l => [l.name, 'list-music', () => openList(l)])];
+  $('quick').replaceChildren(...quick.map(([name, i, fn]) => { const b = el('button'); b.append(tile(i), el('b', '', name)); b.onclick = fn; return b; }));
+  $('quick').hidden = $('sub').hidden = false;
 }
-function tab(id) { $('home').classList.toggle('sel', id === 'home'); $('liked').classList.toggle('sel', id === 'liked'); }
-$('like').onclick = () => {
-  if (!current) return;
-  likes = likes.some(l => l.id === current.id) ? likes.filter(l => l.id !== current.id) : [...likes, current];
-  try { localStorage.setItem('likes', JSON.stringify(likes)); } catch {}
-  paintLike();
-};
-$('home').onclick = () => { tab('home'); show('Trending songs', chart); };
-$('liked').onclick = () => { tab('liked'); show('Liked songs', async () => [...likes]); };
-let lists = [];
-try { lists = JSON.parse(localStorage.getItem('playlists')) || []; } catch {}
-const save = () => { try { localStorage.setItem('playlists', JSON.stringify(lists)); } catch {} };
-function paintLists() {
-  $('lists').replaceChildren(...lists.map(l => {
-    const b = document.createElement('button');
-    b.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-list-music"/></svg>';
-    b.append(' ' + l.name);
-    b.onclick = () => { tab(); show(l.name, async () => [...l.songs]); };
+const cover = (c, ch) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="${c}"/><text x="150" y="195" font-size="130" text-anchor="middle" fill="#fff">${ch}</text></svg>`);
+const count = a => `${a.length} song${a.length === 1 ? '' : 's'}`;
+function openLiked() { tab('liked'); show('Liked Songs', async () => [...likes], { big: true, meta: count(likes), tint: '#4b2fa8', table: true, type: 'Playlist', art: cover('#4101f5', '♥') }); }
+function openList(l) { tab('library'); show(l.name, async () => [...l.songs], { big: true, list: l, meta: count(l.songs), tint: '#8a3b5c', table: true, type: 'Playlist', art: l.songs[0]?.art || cover('#8a3b5c', '♪') }); }
+const openArtist = a => { $('foot').classList.remove('full'); tab('find'); show(a.name, () => tracks(`users/${a.id}/tracks?`), { big: true, round: true, art: a.art, meta: a.meta, tint: '#7a5a1e', table: true, type: 'Artist' }); };
+function library() {
+  tab('library');
+  show('Your Library', async () => []);
+  const n = view;
+  queueMicrotask(() => setTimeout(() => {
+    if (n !== view) return;
+    $('title').textContent = 'Your Library';
+    $('grid').replaceChildren(
+      row({ icon: 'heart-filled', name: 'Liked Songs', sub: count(likes) }, openLiked),
+      ...lists.map(l => row({ icon: 'list-music', name: l.name, sub: count(l.songs) }, () => openList(l), () => listMenu(l))),
+      row({ icon: 'plus', name: 'New playlist', sub: 'Start a collection' }, () => openForm('new')));
+  }));
+}
+function browse() {
+  tab('find');
+  show('Browse all', async () => []);
+  const n = view, colors = ['#e13300', '#8d67ab', '#1e3264', '#e8115b', '#148a08', '#b06239'];
+  setTimeout(() => {
+    if (n !== view) return;
+    $('title').textContent = 'Browse all';
+    $('grid').className = 'genres';
+    $('grid').replaceChildren(...['Hip-Hop', 'Pop', 'Electronic', 'R&B', 'Rock', 'Lo-Fi'].map((g, i) => {
+      const b = el('button', '', g); b.style.background = colors[i];
+      b.onclick = () => { $('q').value = g; pick('songs'); };
+      return b;
+    }));
+  });
+}
+function runSearch() {
+  const q = $('q').value.trim();
+  if (!q) return browse();
+  tab('find');
+  if (kind === 'artists') show(`Artists matching “${q}”`, async () => (await get(`users/search?query=${encodeURIComponent(q)}&`)).filter(u => !u.is_deactivated && u.track_count !== 0).map(person), { cards: true });
+  else show(`Songs matching “${q}”`, () => tracks(`tracks/search?query=${encodeURIComponent(q)}&`));
+}
+function pick(k) {
+  kind = k;
+  for (const name of ['songs', 'artists']) { $(name + 'Tab').classList.toggle('sel', name === k); $(name + 'Tab').setAttribute('aria-pressed', name === k); }
+  runSearch();
+}
+// Menus: a popover at the pointer on desktop, a bottom sheet on phones
+const wide = () => matchMedia('(min-width:701px)').matches;
+let point = { x: 0, y: 0 };
+addEventListener('pointerdown', e => point = { x: e.clientX, y: e.clientY }, true);
+addEventListener('contextmenu', e => { const d = e.target.closest('.row')?.querySelector('.dots'); if (d) { e.preventDefault(); point = { x: e.clientX, y: e.clientY }; d.click(); } });
+function sheet(item, items) {
+  $('shead').replaceChildren(pic(item), Object.assign(el('div'), {}));
+  $('shead').lastChild.append(el('b', '', item.name), el('small', '', item.sub || item.artist));
+  $('sopts').replaceChildren(...items.filter(Boolean).map(([label, fn]) => { const b = el('button', '', label); b.onclick = () => { $('sheet').close(); fn(); }; return b; }));
+  const d = $('sheet'); d.removeAttribute('style'); d.showModal();
+  if (wide()) Object.assign(d.style, { margin: 0, left: `${Math.max(8, Math.min(point.x, innerWidth - d.offsetWidth - 8))}px`, top: `${Math.max(8, Math.min(point.y, innerHeight - d.offsetHeight - 8))}px`, right: 'auto', bottom: 'auto' });
+}
+function toggleLike(s) {
+  if (!s) return;
+  likes = has(likes, s) ? likes.filter(x => x.id !== s.id) : [...likes, s];
+  save(); mark(); paintLists();
+  if ($('liked').classList.contains('sel')) openLiked();
+}
+function enqueue(s, next) {
+  if (at < 0) return play(0, [s]);
+  songs.splice(at + 1 + (next ? 0 : queued), 0, s); queued++; paintSide();
+}
+function songMenu(s) {
+  const l = viewing?.list;
+  sheet(s, [
+    [has(likes, s) ? 'Remove from Liked Songs' : 'Add to Liked Songs', () => toggleLike(s)],
+    ['Add to playlist', () => openAdd(s)],
+    ['Play next', () => enqueue(s, true)],
+    ['Add to queue', () => enqueue(s)],
+    s.artistId && ['Go to artist', async () => { try { openArtist(person(await get(`users/${s.artistId}?`))); } catch {} }],
+    l && ['Remove from this playlist', () => { l.songs = l.songs.filter(x => x.id !== s.id); save(); paintLists(); openList(l); }]
+  ]);
+}
+function listMenu(l) {
+  sheet({ icon: 'list-music', name: l.name, sub: count(l.songs) }, [
+    ['Rename playlist', () => openForm('rename', l)],
+    ['Delete playlist', () => sheet({ icon: 'list-music', name: `Delete “${l.name}”?`, sub: 'This cannot be undone' }, [['Delete', () => { lists = lists.filter(x => x !== l); save(); paintLists(); library(); }], ['Cancel', () => {}]])]
+  ]);
+}
+function paintMenu() {
+  $('mlist').replaceChildren(...mode !== 'add' ? [] : lists.map(l => {
+    const b = el('button'); b.innerHTML = icon('list-music');
+    b.append(el('span', '', l.name), el('em', '', has(l.songs, target) ? '✓' : ''));
+    b.onclick = () => { l.songs = has(l.songs, target) ? l.songs.filter(x => x.id !== target.id) : [...l.songs, target]; save(); paintMenu(); paintLists(); };
     return b;
   }));
-  $('add').replaceChildren(new Option('Add to playlist', ''), ...lists.map((l, i) => new Option(l.name, i)));
 }
-function newList() {
-  const name = prompt('Playlist name')?.trim();
-  if (!name) return null;
-  const list = { name, songs: [] };
-  lists.push(list); save(); paintLists();
-  return list;
+let editing;
+function openForm(m, l) {
+  mode = m; editing = l;
+  $('mtitle').textContent = m === 'add' ? 'Add to playlist' : m === 'new' ? 'New playlist' : 'Rename playlist';
+  $('mnew').value = l?.name || '';
+  $('msub').textContent = m === 'add' ? target.name : '';
+  paintMenu(); $('menu').showModal();
 }
-$('new').onclick = newList;
-$('add').onchange = e => {
-  const list = lists[e.target.value];
-  e.target.value = '';
-  if (!list) return;
-  if (!current) { $('now').textContent = 'Pick a song first'; return; }
-  if (!list.songs.some(s => s.id === current.id)) { list.songs.push(current); save(); }
+function openAdd(s) { if (!s) return sheet({ icon: 'list-music', name: 'Pick a song first', sub: 'Then add it to a playlist' }, []); target = s; openForm('add'); }
+function paintLists() {
+  const liked = row({ icon: 'heart-filled', name: 'Liked Songs', sub: `Playlist • ${count(likes)}` }, openLiked);
+  $('lists').replaceChildren(liked, ...lists.map(l => row({ icon: 'list-music', name: l.name, sub: `Playlist • ${count(l.songs)}` }, () => openList(l), () => listMenu(l))));
+}
+function paintSide() {
+  if ($('side').hidden) return;
+  const item = (x, i) => row(x, () => play(i, songs), () => songMenu(x));
+  const now = current ? [el('h3', '', 'Now playing'), item(current, at)] : [el('p', '', 'Play a song to start a queue.')];
+  const next = songs.slice(at + 1).map((x, k) => item(x, at + 1 + k));
+  $('qlist').replaceChildren(...now, ...(current && next.length ? [el('h3', '', 'Next'), ...next] : []));
+  now[1]?.classList.add('on');
+}
+$('mform').onsubmit = e => {
+  e.preventDefault();
+  const name = $('mnew').value.trim();
+  if (!name) return;
+  if (mode === 'rename') editing.name = name; else lists.push({ name, songs: mode === 'add' ? [target] : [] });
+  save(); paintLists();
+  if (mode === 'add') { $('mnew').value = ''; paintMenu(); } else { $('menu').close(); library(); }
 };
-paintLists();
-$('find').onclick = () => { $('content').scrollTop = 0; $('q').focus(); };
-$('vol').oninput = e => $('player').volume = e.target.value;
-function play(i) {
-  if (!songs[i]) return;
-  const s = songs[i], audio = $('player');
-  at = i;
-  [...$('grid').children].forEach((c, j) => c.classList.toggle('on', j === i));
-  $('now').textContent = `${s.name} by ${s.artist}`;
+for (const d of document.querySelectorAll('dialog')) d.onclick = e => {
+  const r = d.getBoundingClientRect();
+  if (e.target.closest('.x') || (e.target === d && (e.clientY < r.top || e.clientX < r.left || e.clientX > r.right))) d.close();
+};
+function play(i, list = songs) {
+  if (!list[i]) return;
+  queued = list === songs && i === at + 1 && queued ? queued - 1 : 0;
+  const s = list[i], audio = $('player');
+  songs = [...list]; at = i; current = s;
+  $('now').textContent = s.name;
+  $('by').textContent = s.artist; $('by').hidden = !s.artist;
   $('cover').src = s.art; $('cover').hidden = !s.art;
-  current = s; paintLike();
+  mark(); paintSide();
   audio.src = `${API}/tracks/${s.id}/stream?app_name=frutimusic`;
   audio.play().catch(() => {});
 }
+function step() {
+  if (queued || !shuffle || songs.length < 2) return play(at + 1 < songs.length ? at + 1 : repeat ? 0 : -1);
+  let i; do { i = Math.floor(Math.random() * songs.length); } while (i === at);
+  play(i);
+}
+$('home').onclick = home; $('find').onclick = () => { $('q').value = ''; browse(); };
+$('library').onclick = library; $('liked').onclick = openLiked; $('new').onclick = () => openForm('new');
+$('songsTab').onclick = () => pick('songs'); $('artistsTab').onclick = () => pick('artists');
+$('f').onsubmit = e => { e.preventDefault(); $('q').blur(); runSearch(); };
+$('q').onfocus = () => { if (!$('find').classList.contains('sel')) browse(); };
+$('playall').onclick = () => play(0, shown);
+$('more').onclick = () => listMenu(viewing.list);
+$('like').onclick = () => toggleLike(current);
+$('add').onclick = () => openAdd(current);
+$('queue').onclick = () => {
+  if (matchMedia('(min-width:1000px)').matches) { $('side').hidden = !$('side').hidden; document.body.classList.toggle('queueing', !$('side').hidden); $('queue').classList.toggle('sel', !$('side').hidden); return paintSide(); }
+  $('foot').classList.remove('full'); tab(); show('Queue', async () => songs.slice(Math.max(at, 0)), { queue: true });
+};
+$('sideclose').onclick = () => $('queue').click();
+$('tophome').onclick = home; $('plus').onclick = () => openForm('new');
+$('shuffle').onclick = () => { shuffle = !shuffle; $('shuffle').classList.toggle('sel', shuffle); $('shuffle').setAttribute('aria-pressed', shuffle); };
+$('repeat').onclick = () => { repeat = (repeat + 1) % 3; $('repeat').classList.toggle('sel', repeat > 0); $('repeat').classList.toggle('one', repeat === 2); $('repeat').setAttribute('aria-label', ['Repeat off', 'Repeat all', 'Repeat one'][repeat]); };
+$('cover').onclick = $('now').onclick = () => { if (current && matchMedia('(max-width:700px)').matches) $('foot').classList.add('full'); };
+$('down').onclick = () => $('foot').classList.remove('full');
+$('by').onclick = async () => { if (current?.artistId) try { openArtist(person(await get(`users/${current.artistId}?`))); } catch {} };
 let phase = 0;
 const state = () => {
   const a = $('player');
@@ -254,10 +546,10 @@ function draw() {
   requestAnimationFrame(draw);
 }
 draw();
-$('player').onended = () => play(at + 1);
+$('player').onended = () => { if (repeat === 2) play(at); else step(); };
 $('prev').onclick = () => play(at - 1);
-$('next').onclick = () => play(at + 1);
-$('f').onsubmit = e => { e.preventDefault(); tab(); const q = $('q').value; show(`Results for “${q}”`, () => search(q)); };
-show('Trending songs', chart);
+$('next').onclick = step;
+paintLists();
+home();
 </script>
 </html>
