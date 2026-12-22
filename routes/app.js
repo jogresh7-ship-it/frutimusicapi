@@ -1,85 +1,52 @@
+const express = require('express');
+const config = require('./config');
+const Request = require('./util/request');
+const DataHandle = require('./util/dataHandle');
 
-module.exports = {
-  async['/user']({ req, res, user }) {
-    const { id } = req.query;
+// Cache of songs already matched across platforms (used by /song/find)
+global.findMap = require('./data/findMap.json');
 
-    res.send({
-      result: 100,
-      data: user[id],
-    })
-  },
+const app = express();
+app.use(express.json(), express.urlencoded({ extended: false }));
 
-  async['/user/create']({ req, res, user }) {
-    const { nick, qqId, netId, email  } = req.query;
-
-    res.send({
-      result: 100,
-      data: user.create({ nick, qqId, netId, email })
-    })
-  },
-
-  async['/user/bind']({ req, res, user }) {
-    const { id, qqId, netId } = req.query;
-    res.send({
-      result: 100,
-      data: user.bind({ id, qqId, netId }),
-    })
-  },
-
-  async['/user/update']({ req, res, user }) {
-    const { id, nick, email } = req.query;
-    res.send({
-      result: 100,
-      data: user.update({ id, nick, email }),
-    })
-  },
-
-  async['/feedback']({ req, res, feedback }) {
-    const { pageNo = 1 } = req.query;
-    res.send({
-      result: 100,
-      data: feedback.get(pageNo)
-    })
-  },
-
-  async['/feedback/add']({ req, res, feedback }) {
-    res.send({
-      result: 100,
-      data: feedback.add(req.query)
-    })
-  },
-  async['/feedback/del']({ req, res, feedback }) {
-    res.send({
-      result: 100,
-      data: feedback.del(req.query.id)
-    })
-  },
-
-  async['/version']({ res, version }) {
-    res.send({
-      result: 100,
-      data: version.list.filter(({ deleted }) => !deleted),
-    })
-  },
-
-  async['/version/check']({req, res, version }) {
-    res.send({
-      result: 100,
-      data: version.check(req.query.version, !!Number(req.query.test || 0)),
-    })
-  },
-
-  async['/version/add']({ req, res, version }) {
-    version.add(req.query)
-    res.send({
-      result: 100,
-    })
-  },
-
-  async['/version/del']({ req, res, version }) {
-    version.del(req.query.version);
-    res.send({
-      result: 100,
-    })
+// Each entry becomes /<name>/<path>
+const routes = {
+  album: require('./routes/album'),
+  comment: require('./routes/comment'),
+  lyric: require('./routes/lyric'),
+  mv: require('./routes/mv'),
+  playlist: require('./routes/playlist'),
+  radio: require('./routes/radio'),
+  search: require('./routes/search'),
+  singer: require('./routes/singer'),
+  song: require('./routes/song'),
+  top: require('./routes/top'),
+  url: require('./routes/url'),
+};
+for (const [name, handlers] of Object.entries(routes)) {
+  for (const [route, handler] of Object.entries(handlers)) {
+    app.all(`/${name}${route}`, async (req, res, next) => {
+      try {
+        // Express 5 makes req.query read-only, so redefine it
+        Object.defineProperty(req, 'query', { value: { ...req.query, ...req.body }, writable: true });
+        const platform = String(req.query._p || 'qq').toLowerCase();
+        if (!config.hostMap[platform]) {
+          return res.status(400).json({ result: 400, errMsg: '_p must be qq, 163 or migu' });
+        }
+        req.query.platform = platform;
+        const R = new Request({ req, res });
+        await handler({ req, res, next, platform, R, request: R.request, dataHandle: new DataHandle(platform) });
+      } catch (err) {
+        next(err);
+      }
+    });
   }
 }
+
+app.use((req, res) => res.status(404).json({ result: 404, errMsg: 'Not found' }));
+app.use((err, req, res, next) => {
+  console.error(err.message);
+  if (!res.headersSent) res.status(500).json({ result: 500, errMsg: err.message });
+});
+
+module.exports = app;
