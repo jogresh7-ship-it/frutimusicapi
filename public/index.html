@@ -22,62 +22,47 @@ audio{width:100%}
 </style>
 <header><form id="f">
 <input id="q" placeholder="Song or artist" aria-label="Search songs" required>
-<select id="p" aria-label="Music source"><option value="qq">QQ</option><option value="163">NetEase</option><option value="migu">Migu</option></select>
 <button>Search</button>
 </form></header>
 <main><p id="msg" role="status">Search for a song to start listening.</p><div id="list"></div></main>
 <footer><div><div id="now">Nothing playing</div><audio id="player" controls></audio></div></footer>
 <script>
 const $ = id => document.getElementById(id);
-const get = async url => {
-  const r = await fetch(url), j = await r.json();
-  if (!r.ok || j.result !== 100) throw Error();
-  return j.data;
-};
+const API = 'https://api.audius.co/v1';
 $('f').onsubmit = async e => {
   e.preventDefault();
-  const p = $('p').value;
   $('msg').textContent = 'Searching…';
   $('list').replaceChildren();
   try {
-    const { list } = await get(`/search?_p=${p}&key=${encodeURIComponent($('q').value)}`);
-    $('msg').textContent = list.length ? '' : 'No songs found. Try another name or source.';
+    const r = await fetch(`${API}/tracks/search?app_name=frutimusic&query=${encodeURIComponent($('q').value)}`);
+    if (!r.ok) throw Error(r.status);
+    const list = (await r.json()).data.filter(s => s.is_streamable !== false && !s.is_stream_gated);
+    $('msg').textContent = list.length ? '' : 'No songs found. Try another name.';
     for (const s of list) {
       const b = document.createElement('button');
       b.className = 'song';
-      const pic = s.al && s.al.picUrl;
+      const pic = s.artwork && s.artwork['150x150'];
       const art = document.createElement(pic ? 'img' : 'i');
       if (pic) { art.src = pic; art.alt = ''; }
       const text = document.createElement('span');
-      text.textContent = s.name;
+      text.textContent = s.title;
       const by = document.createElement('small');
-      by.textContent = (s.ar || []).map(a => a.name).join(', ');
+      by.textContent = s.user?.name || '';
       text.append(by);
       b.append(art, text);
-      b.onclick = () => play(s, p, b);
+      b.onclick = () => play(s, b);
       $('list').append(b);
     }
-  } catch {
-    $('msg').textContent = 'Search failed. Check that the source API for this option is running.';
+  } catch (err) {
+    $('msg').textContent = `Search failed (${err.message}). Try again in a moment.`;
   }
 };
-let latest = 0;
-async function play(s, p, button) {
-  const n = ++latest;
+function play(s, button) {
   document.querySelector('.on')?.classList.remove('on');
   button.classList.add('on');
-  $('player').pause();
-  $('now').textContent = 'Loading ' + s.name + '…';
-  try {
-    const { url } = await get(`/url?_p=${p}&id=${encodeURIComponent(s.id)}`);
-    if (n !== latest) return;
-    if (!url) throw Error();
-    $('player').src = url;
-    $('now').textContent = s.name;
-    $('player').play().catch(() => $('now').textContent = 'Press play to hear ' + s.name);
-  } catch {
-    if (n === latest) $('now').textContent = "Can't play this song. Try another one.";
-  }
+  $('now').textContent = s.title;
+  $('player').src = `${API}/tracks/${s.id}/stream?app_name=frutimusic`;
+  $('player').play().catch(() => $('now').textContent = "Couldn't start. Press play, or try another song.");
 }
 </script>
 </html>
