@@ -1,4 +1,3 @@
-const fs = require('fs');
 const Search = require('./search');
 const Url = require('./url');
 
@@ -161,7 +160,6 @@ module.exports = {
           }
           findMap[id] = fId || '';
         });
-        fs.writeFile('data/findMap.json', JSON.stringify(findMap), () => {});
         const urlRes = await Url["/batch"]({
           req: {query: {id: Object.values(data).join(',')}},
           request,
