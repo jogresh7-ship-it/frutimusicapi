@@ -1,95 +1,4 @@
 <!doctype html>
-<!--
-Icons: Spotifast (MIT)
-MIT License
-
-Copyright (c) 2026 Carmine Paolino
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-ISC License
-
-Copyright (c) 2026 Lucide Icons and Contributors
-
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted, provided that the above
-copyright notice and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
-OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-
----
-
-The following Lucide icons are derived from the Feather project:
-
-airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
-
-The MIT License (MIT) (for the icons listed above)
-
-Copyright (c) 2013-present Cole Bemis
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
--->
-<!--
-Layout adapted from spotify-react-web-client
-MIT License
-
-Copyright (c) 2018 Franco Martín Borrelli
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
--->
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -230,7 +139,7 @@ nav>button{display:none!important}
 .secs{grid-column:3;color:var(--dim);font-variant-numeric:tabular-nums;padding:0 8px}
 .cards .secs{display:none}
 .cards .song{position:relative}
-.cards .song:not(:has(.round))::after{content:"▶";position:absolute;right:20px;bottom:60px;width:44px;height:44px;border-radius:50%;background:var(--green);color:#000;display:grid;place-items:center;font-size:16px;opacity:0;transform:translateY(8px);transition:.2s;box-shadow:0 8px 16px #0008}
+.cards .song:not(:has(.round))::after{content:"";position:absolute;right:20px;bottom:60px;width:44px;height:44px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M5%205a2%202%200%200%201%203.008-1.728l11.997%206.998a2%202%200%200%201%20.003%203.458l-12%207A2%202%200%200%201%205%2019z%27/%3E%3C/svg%3E") center/20px no-repeat;opacity:0;transform:translateY(8px);transition:.2s;box-shadow:0 8px 16px #0008}
 .cards .row:hover .song::after{opacity:1;transform:none}
 #sheet{width:240px;padding:6px;border-radius:6px}
 #sheet::backdrop{background:none}
@@ -271,16 +180,32 @@ nav>button:not(#liked,#new){display:flex!important}
 <dialog id="sheet" aria-label="Options"><div id="shead" class="head"></div><div id="sopts" class="opts"></div></dialog>
 <script>
 const $ = id => document.getElementById(id);
-let songs = [], shown = [], at = -1, view = 0, kind = 'songs', queued = 0, current, shuffle = false, repeat = 0;
+let songs = [], shown = [], at = -1, view = 0, kind = 'songs', queued = 0, current, shuffle = false, repeat = 0, source = null;
 let viewing = null, target = null, mode = 'add';
 const json = async url => { const r = await fetch(url); if (!r.ok) throw Error(r.status); return r.json(); };
 const API = 'https://api.audius.co/v1';
 const get = async path => (await json(`${API}/${path}app_name=frutimusic`)).data;
-const tracks = async path => (await get(path))
+const toSongs = list => list
   .filter(t => t.is_streamable !== false && !t.is_stream_gated)
   .map(t => ({ name: t.title, artist: t.user?.name || '', artistId: t.user?.id, art: t.artwork?.['150x150'] || '', id: t.id, secs: t.duration }));
 const person = u => ({ person: true, id: u.id, name: u.name || u.handle, art: u.profile_picture?.['480x480'] || u.profile_picture?.['150x150'] || '', meta: `${(u.follower_count || 0).toLocaleString('en')} followers` });
-const chart = () => tracks('tracks/trending?');
+// Each call returns the next batch (up to 100) from a list of sources, without repeats; [] means no more
+function feed(paths, map = toSongs) {
+  const seen = new Set();
+  let p = 0, offset = 0;
+  const next = async () => {
+    while (p < paths.length) {
+      const raw = await get(`${paths[p]}limit=100&offset=${offset}&`);
+      const fresh = map(raw).filter(x => !seen.has(x.id) && seen.add(x.id));
+      if (raw.length < 100 || !fresh.length) { p++; offset = 0; } else offset += 100;
+      if (fresh.length) return fresh;
+    }
+    return [];
+  };
+  return next;
+}
+const trending = () => feed(['', 'time=month&', 'time=year&', 'time=allTime&', ...['Electronic', 'Hip-Hop/Rap', 'Pop', 'Rock', 'R%26B/Soul', 'Lo-Fi'].map(g => `genre=${g.replace('/', '%2F')}&`)].map(q => `tracks/trending?${q}`));
+const people = list => list.filter(u => !u.is_deactivated && u.track_count !== 0).map(person);
 const load = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } };
 let likes = load('likes'), lists = load('playlists');
 const save = () => { try { localStorage.setItem('likes', JSON.stringify(likes)); localStorage.setItem('playlists', JSON.stringify(lists)); } catch {} };
@@ -309,6 +234,28 @@ function tab(id) {
   document.body.classList.toggle('searching', id === 'find');
   $('chips').hidden = id !== 'find';
 }
+function render(s) {
+  if (s.person) return row(s, () => openArtist(s));
+  const o = viewing, list = shown, i = list.indexOf(s);
+  return row(s, () => o.queue ? play(at + i, songs) : (source = o.next, play(i, list)), () => songMenu(s));
+}
+async function loadMore(next) {
+  if (!next || next.busy) return;
+  next.busy = true;
+  try {
+    const batch = await next(), added = batch.filter(x => !x.person);
+    if (source === next) { songs.push(...added); paintSide(); }
+    if (viewing?.next === next) {
+      shown.push(...added);
+      $('grid').append(...batch.map(render));
+      mark();
+    }
+  } catch {} finally { next.busy = false; }
+}
+function nearEnd() {
+  const c = $('content');
+  if (shown.length + $('grid').childElementCount && c.scrollHeight - c.scrollTop - c.clientHeight < 1200) loadMore(viewing?.next);
+}
 // Every screen starts here: reset the header, then fill the list
 async function show(title, get, o = {}) {
   const n = ++view;
@@ -328,17 +275,14 @@ async function show(title, get, o = {}) {
     if (n !== view) return;
     shown = list.filter(s => !s.person);
     $('title').textContent = list.length || o.big ? title : 'Nothing here yet';
-    $('grid').replaceChildren(...list.map(s => {
-      if (s.person) return row(s, () => openArtist(s));
-      const i = shown.indexOf(s);
-      return row(s, () => o.queue ? play(at + i, songs) : play(i, shown), () => songMenu(s));
-    }));
+    $('grid').replaceChildren(...list.map(render));
     $('acts').hidden = !o.big;
     $('playall').hidden = !shown.length;
     $('more').hidden = !o.list;
     if (o.table && list.length) { const h = el('div', 'th'); h.append(el('span', '', '#'), el('span', '', 'Title'), el('span', '', 'Time')); $('grid').prepend(h); }
     $('grid').classList.toggle('table', !!o.table);
     mark();
+    nearEnd();
   } catch (e) {
     if (n === view) $('title').textContent = `Couldn't load this (${e.message}). Try again.`;
   }
@@ -346,16 +290,18 @@ async function show(title, get, o = {}) {
 function home() {
   tab('home');
   const h = new Date().getHours();
-  show(h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening', chart, { cards: true });
+  const p = trending();
+  show(h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening', p, { cards: true, next: p });
   const quick = [['Liked Songs', 'heart-filled', openLiked], ...lists.slice(0, 5).map(l => [l.name, 'list-music', () => openList(l)])];
   $('quick').replaceChildren(...quick.map(([name, i, fn]) => { const b = el('button'); b.append(tile(i), el('b', '', name)); b.onclick = fn; return b; }));
   $('quick').hidden = $('sub').hidden = false;
 }
-const cover = (c, ch) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="${c}"/><text x="150" y="195" font-size="130" text-anchor="middle" fill="#fff">${ch}</text></svg>`);
+// Big covers are drawn from the same icons as the rest of the app
+const cover = (name, line) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300"><linearGradient id="g" x2="1" y2="1"><stop stop-color="#4101f5"/><stop offset="1" stop-color="#b7d9cf"/></linearGradient><rect width="300" height="300" fill="url(#g)"/><g transform="translate(90 90) scale(5)" fill="${line ? 'none' : '#fff'}" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${$('i-' + name).innerHTML}</g></svg>`);
 const count = a => `${a.length} song${a.length === 1 ? '' : 's'}`;
-function openLiked() { tab('liked'); show('Liked Songs', async () => [...likes], { big: true, meta: count(likes), tint: '#4b2fa8', table: true, type: 'Playlist', art: cover('#4101f5', '♥') }); }
-function openList(l) { tab('library'); show(l.name, async () => [...l.songs], { big: true, list: l, meta: count(l.songs), tint: '#8a3b5c', table: true, type: 'Playlist', art: l.songs[0]?.art || cover('#8a3b5c', '♪') }); }
-const openArtist = a => { $('foot').classList.remove('full'); tab('find'); show(a.name, () => tracks(`users/${a.id}/tracks?`), { big: true, round: true, art: a.art, meta: a.meta, tint: '#7a5a1e', table: true, type: 'Artist' }); };
+function openLiked() { tab('liked'); show('Liked Songs', async () => [...likes], { big: true, meta: count(likes), tint: '#4b2fa8', table: true, type: 'Playlist', art: cover('heart-filled') }); }
+function openList(l) { tab('library'); show(l.name, async () => [...l.songs], { big: true, list: l, meta: count(l.songs), tint: '#8a3b5c', table: true, type: 'Playlist', art: l.songs[0]?.art || cover('list-music', true) }); }
+const openArtist = a => { $('foot').classList.remove('full'); tab('find'); const p = feed([`users/${a.id}/tracks?`]); show(a.name, p, { next: p, big: true, round: true, art: a.art, meta: a.meta, tint: '#7a5a1e', table: true, type: 'Artist' }); };
 function library() {
   tab('library');
   show('Your Library', async () => []);
@@ -388,8 +334,8 @@ function runSearch() {
   const q = $('q').value.trim();
   if (!q) return browse();
   tab('find');
-  if (kind === 'artists') show(`Artists matching “${q}”`, async () => (await get(`users/search?query=${encodeURIComponent(q)}&`)).filter(u => !u.is_deactivated && u.track_count !== 0).map(person), { cards: true });
-  else show(`Songs matching “${q}”`, () => tracks(`tracks/search?query=${encodeURIComponent(q)}&`));
+  const q2 = encodeURIComponent(q), p = kind === 'artists' ? feed([`users/search?query=${q2}&`], people) : feed([`tracks/search?query=${q2}&`]);
+  show(`${kind === 'artists' ? 'Artists' : 'Songs'} matching “${q}”`, p, { next: p, cards: kind === 'artists' });
 }
 function pick(k) {
   kind = k;
@@ -415,7 +361,7 @@ function toggleLike(s) {
   if ($('liked').classList.contains('sel')) openLiked();
 }
 function enqueue(s, next) {
-  if (at < 0) return play(0, [s]);
+  if (at < 0) return (source = null, play(0, [s]));
   songs.splice(at + 1 + (next ? 0 : queued), 0, s); queued++; paintSide();
 }
 function songMenu(s) {
@@ -485,6 +431,7 @@ function play(i, list = songs) {
   $('by').textContent = s.artist; $('by').hidden = !s.artist;
   $('cover').src = s.art; $('cover').hidden = !s.art;
   mark(); paintSide();
+  if (i >= songs.length - 3) loadMore(source);
   audio.src = `${API}/tracks/${s.id}/stream?app_name=frutimusic`;
   audio.play().catch(() => {});
 }
@@ -498,7 +445,8 @@ $('library').onclick = library; $('liked').onclick = openLiked; $('new').onclick
 $('songsTab').onclick = () => pick('songs'); $('artistsTab').onclick = () => pick('artists');
 $('f').onsubmit = e => { e.preventDefault(); $('q').blur(); runSearch(); };
 $('q').onfocus = () => { if (!$('find').classList.contains('sel')) browse(); };
-$('playall').onclick = () => play(0, shown);
+$('playall').onclick = () => { source = viewing.next; play(0, shown); };
+$('content').onscroll = nearEnd;
 $('more').onclick = () => listMenu(viewing.list);
 $('like').onclick = () => toggleLike(current);
 $('add').onclick = () => openAdd(current);
@@ -519,7 +467,7 @@ const state = () => {
   return { t: a.currentTime, d: Number.isFinite(a.duration) ? a.duration : 0, on: !a.paused };
 };
 $('toggle').onclick = () => {
-  if (at < 0) return play(0);
+  if (at < 0) return (source = viewing?.next, play(0, shown));
   const a = $('player');
   if (a.paused) a.play().catch(() => {}); else a.pause();
 };
